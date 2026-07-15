@@ -1,5 +1,6 @@
+import React from "react";
 import { Mail, ChevronDown, Layers } from "lucide-react";
-import heroImg from "../assets/hero.png"; // <-- apni image ka path change kar dein
+import heroImg from "../assets/hero.png"; // <-- Apna image path check kar lein
 
 export default function Hero({ canvasRef, typedText, goto }) {
   return (
@@ -12,6 +13,73 @@ export default function Hero({ canvasRef, typedText, goto }) {
         padding: 0,
       }}
     >
+      {/* Dynamic CSS styles for responsiveness */}
+      <style>{`
+        /* Desktop Default Styles */
+        .hero-inner-container {
+          display: flex;
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+          gap: 4rem;
+          min-height: 100vh;
+          padding-top: 5rem;
+          padding-bottom: 4rem;
+          padding-left: 1.2rem; /* Laptop par content ko mazeed left par shift kiya */
+          padding-right: 1.5rem;
+          box-sizing: border-box;
+          max-width: 1400px; /* Layout ko extra wide screen par zyada phailne se rokne ke liye */
+          margin: 0 auto;
+        }
+        .hero-text-side {
+          flex: 1.1; /* Text content ko screen ke left edge ke kareeb rakhne ke liye thoda barhaya */
+          min-width: 320px;
+          text-align: left;
+        }
+        .hero-image-side {
+          flex: 0.9;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          width: 100%;
+        }
+        .hero-img-wrapper {
+          width: 380px;
+          height: 380px;
+          min-width: 380px;
+          min-height: 380px;
+          border-radius: 50%;
+          overflow: hidden;
+          border: 6px solid rgba(0,212,255,.3);
+          box-shadow: 0 0 40px rgba(0,212,255,.35);
+          animation: float 4s ease-in-out infinite;
+        }
+
+        /* Mobile Screen Styles (<= 768px) */
+        @media (max-width: 768px) {
+          .hero-inner-container {
+            flex-direction: column-reverse; /* Profile pic top par, text niche */
+            gap: 2.5rem;
+            padding-top: 7rem;
+            padding-left: 3rem !important; /* Mobile par content right push rahega */
+            padding-right: 1.5rem;
+          }
+          .hero-text-side {
+            min-width: 100%;
+            text-align: left;
+          }
+          .hero-img-wrapper {
+            width: 250px !important;
+            height: 250px !important;
+            min-width: 250px !important;
+            min-height: 250px !important;
+          }
+          .hero-image-side {
+            justify-content: flex-start; /* Mobile pic text alignment ke mutabiq pushed */
+          }
+        }
+      `}</style>
+
       {/* Background Canvas */}
       <canvas
         ref={canvasRef}
@@ -27,6 +95,7 @@ export default function Hero({ canvasRef, typedText, goto }) {
 
       {/* Ambient Orbs */}
       <div
+        className="orb-1"
         style={{
           position: "absolute",
           top: "18%",
@@ -41,6 +110,7 @@ export default function Hero({ canvasRef, typedText, goto }) {
       />
 
       <div
+        className="orb-2"
         style={{
           position: "absolute",
           bottom: "15%",
@@ -55,23 +125,10 @@ export default function Hero({ canvasRef, typedText, goto }) {
       />
 
       {/* Main Content */}
-      <div
-        className="inner"
-        style={{
-          position: "relative",
-          zIndex: 1,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          gap: "4rem",
-          minHeight: "100vh",
-          paddingTop: "5rem",
-          paddingBottom: "4rem",
-          flexWrap: "wrap",
-        }}
-      >
-        {/* LEFT SIDE */}
-        <div style={{ flex: 1, minWidth: "320px" }}>
+      <div className="inner hero-inner-container" style={{ position: "relative", zIndex: 1 }}>
+        
+        {/* LEFT SIDE (TEXT CONTENT) */}
+        <div className="hero-text-side">
           {/* Status Badge */}
           <div
             style={{
@@ -135,7 +192,7 @@ export default function Hero({ canvasRef, typedText, goto }) {
               style={{
                 fontFamily: "var(--ff-d)",
                 fontWeight: 900,
-                fontSize: "clamp(2.4rem,6.5vw,5.2rem)",
+                fontSize: "clamp(2.4rem, 6.5vw, 5.2rem)",
                 color: "#fff",
                 letterSpacing: ".04em",
                 lineHeight: 1.05,
@@ -166,7 +223,7 @@ export default function Hero({ canvasRef, typedText, goto }) {
             <span
               style={{
                 fontFamily: "var(--ff-h)",
-                fontSize: "clamp(1.1rem,2.8vw,1.55rem)",
+                fontSize: "clamp(1.1rem, 2.8vw, 1.55rem)",
                 color: "var(--cyan)",
                 fontWeight: 600,
                 letterSpacing: ".03em",
@@ -193,6 +250,8 @@ export default function Hero({ canvasRef, typedText, goto }) {
               fontSize: "1rem",
               marginBottom: "2.6rem",
               animation: "fadeUp .8s ease .54s both",
+              marginLeft: "0",
+              marginRight: "auto",
             }}
           >
             MERN Stack Developer certified by NAVTTC with hands-on experience
@@ -207,6 +266,7 @@ export default function Hero({ canvasRef, typedText, goto }) {
               display: "flex",
               gap: "1rem",
               flexWrap: "wrap",
+              justifyContent: "flex-start",
               animation: "fadeUp .8s ease .72s both",
             }}
           >
@@ -232,6 +292,7 @@ export default function Hero({ canvasRef, typedText, goto }) {
               gap: "3rem",
               marginTop: "4rem",
               flexWrap: "wrap",
+              justifyContent: "flex-start",
               animation: "fadeUp .8s ease .9s both",
             }}
           >
@@ -240,7 +301,7 @@ export default function Hero({ canvasRef, typedText, goto }) {
               ["2+", "Years Learning"],
               ["MERN", "Stack Expert"],
             ].map(([n, l]) => (
-              <div key={l}>
+              <div key={l} style={{ textAlign: "left" }}>
                 <div
                   style={{
                     fontFamily: "var(--ff-d)",
@@ -268,27 +329,9 @@ export default function Hero({ canvasRef, typedText, goto }) {
           </div>
         </div>
 
-        {/* RIGHT SIDE IMAGE */}
-        <div
-          style={{
-            flex: 1,
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-            minWidth: "320px",
-          }}
-        >
-          <div
-            style={{
-              width: "380px",
-              height: "380px",
-              borderRadius: "50%",
-              overflow: "hidden",
-              border: "6px solid rgba(0,212,255,.3)",
-              boxShadow: "0 0 40px rgba(0,212,255,.35)",
-              animation: "float 4s ease-in-out infinite",
-            }}
-          >
+        {/* RIGHT SIDE (IMAGE) */}
+        <div className="hero-image-side">
+          <div className="hero-img-wrapper">
             <img
               src={heroImg}
               alt="Muhammad Usman"
@@ -296,6 +339,7 @@ export default function Hero({ canvasRef, typedText, goto }) {
                 width: "100%",
                 height: "100%",
                 objectFit: "cover",
+                display: "block"
               }}
             />
           </div>
